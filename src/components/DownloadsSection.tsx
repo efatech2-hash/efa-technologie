@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Download, Smartphone, ShieldCheck, CheckCircle2, AlertCircle, FileCode, Clock, UtensilsCrossed } from 'lucide-react';
+import { Download, Smartphone, ShieldCheck, Clock } from 'lucide-react';
 import { EFA_PRODUCTS, EFA_ALL_APKS } from '../data/products';
 import { Product } from '../types';
 import Image from 'next/image';
@@ -9,11 +8,6 @@ interface DownloadsSectionProps {
 }
 
 export default function DownloadsSection({ onDownloadApk }: DownloadsSectionProps) {
-  const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({});
-
-  const handleLogoError = (id: string) => {
-    setFailedLogos((prev) => ({ ...prev, [id]: true }));
-  };
 
   return (
     <section id="telechargements" className="py-20 bg-slate-50 border-t border-slate-200/80">
@@ -35,54 +29,48 @@ export default function DownloadsSection({ onDownloadApk }: DownloadsSectionProp
 
         {/* 6 App Cards (EFA ACONTA, EFA SUITE, EFA GARDE, EFA SCHOOL, EFA EDO, EFA RESTO-LIVRO) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16 items-stretch">
-          {EFA_ALL_APKS.map((apk) => (
-            <div
-              key={apk.id}
-              className={`p-5 bg-white rounded-[16px] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between relative ${
-                apk.highlightBorder
-                  ? 'border-2 border-emerald-400 shadow-emerald-500/10'
-                  : 'border border-slate-200/90'
-              }`}
-            >
-              <div>
-                {/* Badges en haut de la carte */}
-                <div className="h-6 mb-1.5 flex items-center gap-1.5 flex-wrap">
-                  {apk.isNew && (
-                    <span
-                      className="inline-flex items-center px-2 py-0.5 rounded-full text-white text-[10px] font-extrabold uppercase tracking-wider shadow-xs"
-                      style={{ backgroundColor: apk.newBadgeColor || '#F97316' }}
-                    >
-                      NOUVEAU
-                    </span>
-                  )}
-                  {apk.isPopular && (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-xs">
-                      POPULAIRE
-                    </span>
-                  )}
-                </div>
+          {EFA_ALL_APKS.map((apk) => {
+            const isRestoLivro = apk.id === 'efa-resto-livro';
+            return (
+              <div
+                key={apk.id}
+                className={`p-5 rounded-[16px] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between relative ${
+                  isRestoLivro
+                    ? 'bg-gradient-to-b from-emerald-50/80 via-white to-amber-50/40 border-2 border-[#059669] ring-1 ring-[#D4AF37]/60 shadow-emerald-600/15'
+                    : apk.highlightBorder
+                      ? 'bg-white border-2 border-emerald-400 shadow-emerald-500/10'
+                      : 'bg-white border border-slate-200/90'
+                }`}
+              >
+                <div>
+                  {/* Badges en haut de la carte */}
+                  <div className="h-6 mb-1.5 flex items-center gap-1.5 flex-wrap">
+                    {apk.isNew && (
+                      <span
+                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow-xs ${
+                          isRestoLivro
+                            ? 'border border-[#D4AF37]/60 text-[#F4E08B]'
+                            : 'text-white'
+                        }`}
+                        style={{ backgroundColor: apk.newBadgeColor || '#F97316' }}
+                      >
+                        NOUVEAU
+                      </span>
+                    )}
+                    {apk.isPopular && (
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-xs">
+                        POPULAIRE
+                      </span>
+                    )}
+                  </div>
 
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <div
-                    className="bg-white border border-slate-200/90 flex items-center justify-center shadow-2xs overflow-hidden shrink-0"
-                    style={{ width: '48px', height: '48px', borderRadius: '12px' }}
-                  >
-                    {failedLogos[apk.id] ? (
-                      <div className="w-full h-full bg-[#0A2342] text-[#D4AF37] flex items-center justify-center">
-                        <UtensilsCrossed className="w-5 h-5" />
-                      </div>
-                    ) : apk.id === 'efa-resto-livro' ? (
-                      <img
-                        src={apk.logoSrc}
-                        alt={`Logo ${apk.name}`}
-                        width={48}
-                        height={48}
-                        loading="lazy"
-                        onError={() => handleLogoError(apk.id)}
-                        className="w-full h-full object-contain"
-                        style={{ borderRadius: '12px' }}
-                      />
-                    ) : (
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div
+                      className={`bg-white flex items-center justify-center shadow-2xs overflow-hidden shrink-0 ${
+                        isRestoLivro ? 'border-2 border-[#D4AF37]' : 'border border-slate-200/90'
+                      }`}
+                      style={{ width: '48px', height: '48px', borderRadius: '12px' }}
+                    >
                       <Image
                         src={apk.logoSrc}
                         alt={`Logo ${apk.name}`}
@@ -93,22 +81,35 @@ export default function DownloadsSection({ onDownloadApk }: DownloadsSectionProp
                         className="w-full h-full object-contain"
                         style={{ borderRadius: '12px' }}
                       />
-                    )}
+                    </div>
+                    <span
+                      className={`text-xs font-mono font-semibold px-2 py-1 rounded-md ${
+                        isRestoLivro
+                          ? 'bg-emerald-900 text-[#F4E08B] border border-[#D4AF37]/40'
+                          : 'bg-slate-100 text-slate-700'
+                      }`}
+                    >
+                      {apk.version}
+                    </span>
                   </div>
-                  <span className="text-xs font-mono font-semibold px-2 py-1 bg-slate-100 text-slate-700 rounded-md">
-                    {apk.version}
-                  </span>
-                </div>
 
-                <h3 className="text-lg font-bold text-slate-900 leading-tight">{apk.name}</h3>
-                <p className="text-xs font-semibold text-[#0A3D8F] mt-0.5">{apk.subtitle || apk.tagline}</p>
-                {apk.description && (
-                  <p className="text-xs text-slate-600 mt-2 mb-4 leading-relaxed">
-                    {apk.description}
+                  <h3 className={`text-lg font-bold leading-tight ${isRestoLivro ? 'text-[#064E3B]' : 'text-slate-900'}`}>
+                    {apk.name}
+                  </h3>
+                  <p className={`text-xs font-semibold mt-0.5 ${isRestoLivro ? 'text-[#047857]' : 'text-[#0A3D8F]'}`}>
+                    {apk.subtitle || apk.tagline}
                   </p>
-                )}
+                  {apk.description && (
+                    <p className="text-xs text-slate-600 mt-2 mb-4 leading-relaxed">
+                      {apk.description}
+                    </p>
+                  )}
 
-                <div className="text-xs text-slate-600 space-y-1.5 py-3 border-y border-slate-100 mb-5">
+                  <div
+                    className={`text-xs text-slate-600 space-y-1.5 py-3 border-y mb-5 ${
+                      isRestoLivro ? 'border-emerald-200/80' : 'border-slate-100'
+                    }`}
+                  >
                   <div className="flex justify-between items-center">
                     <span className="text-slate-400 flex items-center gap-1">
                       <span>📦</span> {apk.sizeLabel || 'Taille APK :'}
@@ -218,7 +219,8 @@ export default function DownloadsSection({ onDownloadApk }: DownloadsSectionProp
                 </a>
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* How to Install Guide */}

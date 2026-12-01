@@ -15,8 +15,7 @@ import {
   Sparkles,
   School,
   Clock,
-  ShieldCheck,
-  UtensilsCrossed
+  ShieldCheck
 } from 'lucide-react';
 import { EFA_PRODUCTS, EFA_SERVICES } from '../data/products';
 import { Product, ServiceItem } from '../types';
@@ -28,7 +27,6 @@ interface SolutionsSectionProps {
 
 export default function SolutionsSection({ onDownloadApk }: SolutionsSectionProps) {
   const [playStoreAlertProduct, setPlayStoreAlertProduct] = useState<string | null>(null);
-  const [featuredLogoError, setFeaturedLogoError] = useState(false);
 
   const handlePlayStoreClick = (productName: string) => {
     setPlayStoreAlertProduct(productName);
@@ -93,44 +91,34 @@ export default function SolutionsSection({ onDownloadApk }: SolutionsSectionProp
         {/* ⭐ PRODUIT PHARE : EFA RESTO-LIVRO (Bar, Resto, Livraison & Hôtel)        */}
         {/* ========================================================================= */}
         <div className="mb-20">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0A2342] via-[#0F172A] to-[#1E293B] border-2 border-[#D4AF37] shadow-2xl p-6 sm:p-8 lg:p-10 text-white">
-            {/* Subtle background glow */}
-            <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#022C22] via-[#064E3B] to-[#065F46] border-2 border-[#D4AF37] shadow-2xl p-6 sm:p-8 lg:p-10 text-white">
+            {/* Subtle emerald & gold background glow */}
+            <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-[#D4AF37]/15 blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               
               {/* Left Column: Logo & Badges */}
               <div className="lg:col-span-4 flex flex-col items-center text-center lg:items-start lg:text-left">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#F4E08B] text-xs font-extrabold uppercase tracking-wider mb-4 shadow-xs">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#F4E08B] text-xs font-extrabold uppercase tracking-wider mb-4 shadow-xs">
                   <Star className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]" />
                   <span>Produit Phare · Édition 2026</span>
                 </div>
 
                 {/* Official Logo EFA RESTO-LIVRO */}
-                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-white p-2 border-2 border-[#D4AF37]/70 shadow-xl flex items-center justify-center mb-4 overflow-hidden">
-                  {!featuredLogoError ? (
-                    <img
-                      src="/logos/efa-resto-livro.webp"
-                      alt="Logo EFA RESTO-LIVRO - Bar, Resto, Livraison & Hôtel"
-                      width={144}
-                      height={144}
-                      loading="eager"
-                      onError={() => setFeaturedLogoError(true)}
-                      className="w-full h-full object-contain rounded-xl"
-                    />
-                  ) : (
-                    <div className="w-full h-full rounded-xl bg-gradient-to-br from-[#0A2342] to-[#1E293B] flex flex-col items-center justify-center text-[#F4E08B] p-2">
-                      <UtensilsCrossed className="w-10 h-10 mb-1.5 text-[#D4AF37]" />
-                      <span className="text-[10px] font-black tracking-wider text-center leading-tight text-white">
-                        EFA RESTO-LIVRO
-                      </span>
-                    </div>
-                  )}
+                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-white p-1.5 border-2 border-[#D4AF37] shadow-xl flex items-center justify-center mb-4 overflow-hidden">
+                  <img
+                    src="/logos/efa-resto-livro.jpeg"
+                    alt="Logo officiel EFA RESTO-LIVRO - Bar, Resto, Livraison & Hôtel"
+                    width={144}
+                    height={144}
+                    loading="eager"
+                    className="w-full h-full object-contain rounded-xl"
+                  />
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-xs font-semibold text-emerald-300">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-950/60 border border-[#D4AF37]/40 text-xs font-semibold text-[#F4E08B]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
                   <span>Application Disponible</span>
                 </div>
               </div>
@@ -142,10 +130,10 @@ export default function SolutionsSection({ onDownloadApk }: SolutionsSectionProp
                     <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
                       EFA RESTO-LIVRO
                     </h3>
-                    <span className="px-2.5 py-0.5 rounded-full bg-orange-500 text-white text-[11px] font-bold uppercase tracking-wider">
+                    <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F4E08B] text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">
                       Nouveau
                     </span>
-                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-400/30 text-emerald-100">
                       v1.0.0
                     </span>
                   </div>

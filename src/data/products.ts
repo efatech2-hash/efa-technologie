@@ -190,9 +190,9 @@ export const EFA_ALL_APKS: ApkItem[] = [
     appUrl: 'https://efa-resto-livro.vercel.app',
     buttonLabel: "Télécharger l'application / Essayer Gratuitement",
     buttonSubtext: 'Démo gratuite 10 min - WhatsApp : +228 96 10 09 72',
-    logoSrc: '/logos/efa-resto-livro.webp',
+    logoSrc: '/logos/efa-resto-livro.jpeg',
     isNew: true,
-    newBadgeColor: '#EA580C',
+    newBadgeColor: '#059669',
     highlightBorder: true,
   },
 ];
